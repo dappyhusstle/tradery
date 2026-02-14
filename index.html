@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trader Joe's Reward</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Using Inter for UI, Merriweather for Header to mimic the serif logo vibe */
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Trader Joe's Official Brand Colors */
+        :root {
+            --tj-red: #c8102e;
+            --tj-dark: #2d2d2d;
+        }
+
+        /* Spinner Animation */
+        .spinner {
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #c8102e; /* TJ Red */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Smooth fade transition */
+        .step-container {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .hidden-step {
+            display: none;
+            opacity: 0;
+        }
+        .active-step {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#2d2d2d] min-h-screen flex flex-col items-center justify-between py-6">
+
+    <header class="text-center w-full px-4 mb-4">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight uppercase mb-1 text-[#c8102e]" style="font-family: 'Merriweather', serif;">Trader Joe's</h1>
+        <p class="text-xs md:text-sm text-gray-500 tracking-[0.2em] uppercase font-bold">GROCERY & FINDS</p>
+    </header>
+
+    <main class="w-full max-w-md px-5 flex-grow flex flex-col justify-center">
+        
+        <div class="mb-8" id="progress-container">
+            <div class="flex justify-between items-end mb-2">
+                <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Progress</span>
+                <span class="text-xs font-bold text-[#c8102e]" id="progress-text">17%</span>
+            </div>
+            <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-[#c8102e] h-full transition-all duration-500 ease-out" style="width: 17%"></div>
+            </div>
+        </div>
+
+        <div id="step-1" class="step-container active-step text-center">
+            <h2 class="text-2xl font-bold mb-8 leading-tight text-[#c8102e]">How often do you shop at Trader Joe's?</h2>
+            <div class="space-y-4">
+                <button onclick="nextStep(2, 50)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Weekly</button>
+                <button onclick="nextStep(2, 50)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Monthly</button>
+                <button onclick="nextStep(2, 50)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">For Special Items</button>
+                <button onclick="nextStep(2, 50)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">First Time</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="step-container hidden-step text-center">
+            <h2 class="text-2xl font-bold mb-8 leading-tight text-[#c8102e]">Which aisle is your favorite?</h2>
+            <div class="space-y-4">
+                <button onclick="nextStep(3, 83)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Frozen & Meals</button>
+                <button onclick="nextStep(3, 83)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Snacks & Sweets</button>
+                <button onclick="nextStep(3, 83)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Cheese & Wine</button>
+                <button onclick="nextStep(3, 83)" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">Fresh Produce</button>
+            </div>
+        </div>
+
+        <div id="step-3" class="step-container hidden-step text-center">
+            <h2 class="text-2xl font-bold mb-8 leading-tight text-[#c8102e]">Are you 18 years or older?</h2>
+            <div class="space-y-4">
+                <button onclick="triggerLoading()" class="w-full py-4 border-2 border-[#c8102e] bg-[#c8102e] text-white rounded hover:bg-[#a00c24] transition uppercase font-bold text-sm tracking-widest">Yes</button>
+                <button onclick="triggerLoading()" class="w-full py-4 border border-gray-300 rounded hover:border-[#c8102e] hover:bg-red-50 hover:text-[#c8102e] transition uppercase font-bold text-sm tracking-widest text-gray-700">No</button>
+            </div>
+        </div>
+
+        <div id="step-loading" class="step-container hidden-step text-center py-10">
+            <div class="spinner"></div>
+            <h2 class="text-xl font-bold uppercase tracking-wide mb-2 text-[#c8102e]">Verifying Eligibility</h2>
+            <p class="text-gray-400 text-sm">Please wait a moment...</p>
+        </div>
+
+        <div id="step-final" class="step-container hidden-step">
+            <h2 class="text-2xl md:text-3xl font-black text-center text-[#c8102e] mb-6">Complete Your Registration</h2>
+            
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
+                    <div class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                    <p class="ml-4 text-sm font-semibold text-gray-800">Click on "Claim Now"</p>
+                </div>
+
+                <div class="flex items-center p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
+                    <div class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                    <p class="ml-4 text-sm font-semibold text-gray-800">Enter your email and basic info</p>
+                </div>
+
+                <div class="flex items-center p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
+                    <div class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                    <p class="ml-4 text-sm font-semibold text-gray-800">Complete 3-5 sponsored deals</p>
+                </div>
+
+                <div class="flex items-center p-4 border border-gray-200 rounded-lg shadow-sm bg-white">
+                    <div class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                    <p class="ml-4 text-sm font-semibold text-gray-800">Enjoy your $500 Trader Joe's gift card!</p>
+                </div>
+            </div>
+
+            <a href="https://gloffers.org/aff_c?offer_id=2358&aff_id=23543&source=trader" class="block w-full bg-[#c8102e] text-white text-center py-5 rounded font-black text-sm uppercase tracking-[0.15em] hover:bg-[#a00c24] transition shadow-lg">
+                Claim Now
+            </a>
+
+            <div class="mt-8 pt-6 border-t border-gray-100">
+                <div class="flex justify-between items-center text-gray-400 cursor-pointer hover:text-[#c8102e] transition">
+                    <span class="text-sm">Processing Time</span>
+                    <span class="text-lg">+</span>
+                </div>
+                <div class="flex justify-between items-center text-gray-400 cursor-pointer mt-4 hover:text-[#c8102e] transition">
+                    <span class="text-sm">Offer Terms</span>
+                    <span class="text-lg">+</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full px-6 py-6 mt-auto text-center border-t border-gray-100">
+        <p class="text-[10px] text-gray-400 leading-relaxed uppercase tracking-wide max-w-2xl mx-auto">
+            This website is an independent rewards program and is not affiliated with, endorsed by, or sponsored by Trader Joe's. All trademarks remain the property of their respective owners.
+        </p>
+        <div class="flex justify-center space-x-4 mt-4 text-[10px] text-gray-400 uppercase tracking-wider">
+            <a href="#" class="hover:text-[#c8102e]">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="hover:text-[#c8102e]">Terms of Service</a>
+            <span>|</span>
+            <a href="#" class="hover:text-[#c8102e]">Contact Us</a>
+        </div>
+        <p class="text-[10px] text-gray-400 mt-4 uppercase">© 2025 Shopper Rewards. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function nextStep(stepNumber, progressPercent) {
+            // Hide all steps
+            const steps = document.querySelectorAll('.step-container');
+            steps.forEach(step => {
+                step.classList.remove('active-step');
+                step.classList.add('hidden-step');
+            });
+
+            // Show current step
+            const currentStep = document.getElementById('step-' + stepNumber);
+            if(currentStep) {
+                currentStep.classList.remove('hidden-step');
+                currentStep.classList.add('active-step');
+            }
+
+            // Update progress bar
+            document.getElementById('progress-bar').style.width = progressPercent + '%';
+            document.getElementById('progress-text').innerText = progressPercent + '%';
+        }
+
+        function triggerLoading() {
+            nextStep('loading', 95);
+            
+            // Wait 2 seconds then show final
+            setTimeout(() => {
+                const loadingStep = document.getElementById('step-loading');
+                loadingStep.classList.remove('active-step');
+                loadingStep.classList.add('hidden-step');
+
+                const finalStep = document.getElementById('step-final');
+                finalStep.classList.remove('hidden-step');
+                finalStep.classList.add('active-step');
+
+                // Max out progress bar
+                document.getElementById('progress-bar').style.width = '100%';
+                document.getElementById('progress-text').innerText = '100%';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
